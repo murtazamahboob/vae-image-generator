@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vae-image-generator"
+version = "1.0.0"
+description = "Variational autoencoder image generator from scratch in pure NumPy: MLP encoder/decoder, reparameterization trick, ELBO training with Adam, latent-space sampling/interpolation/traversal, PCA baseline, and a seeded ground-truth benchmark. Fully offline, synthetic 16x16 patterns only, no dataset download, no API key."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = ["numpy==1.26.4"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0"]
+
+[project.scripts]
+vaegen = "vaegen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
